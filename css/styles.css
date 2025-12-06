@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #060606;
+  color: #eee;
+}
+.container {
+  width: 92%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.site-header {
+  background: #000;
+  border-bottom: 1px solid #151515;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  gap: 12px;
+}
+.logo img {
+  width: 70px;
+  display: block;
+  animation: move 5s linear infinite;
+}
+
+@keyframes move {
+  to{
+    transform: rotatey(0);
+  }
+  50%{
+    transform: rotatey(360deg);
+  }
+  from{
+    transform: rotatey(0);
+  }
+ 
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.menu a {
+  color: #ddd;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  transition: background 0.18s, transform 0.15s;
+}
+.menu a:hover {
+  background: rgba(230, 57, 70, 0.12);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.submenu-parent {
+  position: relative;
+}
+.submenu {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background: #101010;
+  padding: 8px;
+  list-style: none;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  min-width: 140px;
+  z-index: 60;
+}
+.submenu li {
+  padding: 6px 8px;
+}
+.submenu a {
+  color: #ddd;
+  display: block;
+}
+.submenu-parent:hover .submenu,
+.submenu-parent:focus-within .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.hero {
+  background-image: url("https://aztech.legal/wp-content/uploads/2023/06/Ciberseguridad-scaled.jpeg");
+  background-size: cover;
+  background-position: center;
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  animation: hero-entrance 1.2s ease both;
+}
+@keyframes hero-entrance {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.hero-title {
+  font-size: 2.4rem;
+  color: #fff;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.hero-sub {
+  color: #ddd;
+  margin-bottom: 16px;
+}
+
+.cta {
+  display: inline-block;
+  background: #e63946;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(230, 57, 70, 0.12);
+  transition: transform 0.18s ease, box-shadow 0.18s;
+}
+.cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(230, 57, 70, 0.18);
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 28px auto;
+}
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 18px;
+  border-radius: 8px;
+  border-left: 4px solid #e63946;
+  transition: transform 0.22s ease, box-shadow 0.22s;
+  cursor: pointer;
+}
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.section-title {
+  margin: 8px 0 12px;
+  font-size: 1.3rem;
+}
+.news-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.news-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px;
+  border-radius: 8px;
+  transition: transform 0.16s ease, background 0.16s;
+  cursor: pointer;
+}
+.news-item img {
+  width: 120px;
+  height: auto;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.news-item:hover {
+  transform: translateX(6px);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+iframe {
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(230, 57, 70, 0.18);
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.site-footer {
+  position: relative;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  background: #000;
+  padding: 20px 0;
+  border-top: 1px solid #151515;
+  z-index: 60;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.icon {
+  color: #ddd;
+  font-size: 1.4rem;
+  margin-left: 8px;
+  transition: color 0.15s, transform 0.15s;
+}
+.icon:hover {
+  color: #e63946;
+  transform: translateY(-10px);
+}
+
+img,
+.videos {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes bg-pulse {
+  0% {
+    filter: brightness(0.97);
+  }
+  50% {
+    filter: brightness(1.23);
+  }
+  100% {
+    filter: brightness(0.97);
+  }
+}
+.hero {
+  animation: bg-pulse 5s ease-in-out infinite;
+}
